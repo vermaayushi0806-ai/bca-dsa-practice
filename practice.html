@@ -1,112 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DSA Practice | BCA</title>
-  <style>
-    :root { color-scheme: light; --ink: #172033; --muted: #64748b; --accent: #4f46e5; --paper: #f5f7fb; }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--paper); color: var(--ink); line-height: 1.6; }
-    header { padding: 42px 20px; background: linear-gradient(135deg, #312e81, #6366f1); color: white; }
-    .wrap { width: min(900px, 92%); margin: 0 auto; }
-    header p { margin-bottom: 0; opacity: .9; }
-    h1 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); }
-    main { padding: 28px 0 48px; }
-    .panel { background: white; border: 1px solid #e2e8f0; border-radius: 16px; padding: 22px; margin-bottom: 20px; box-shadow: 0 8px 24px #0f172a0a; }
-    h2 { margin-top: 0; font-size: 1.35rem; }
-    .topics { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
-    .topic { padding: 14px; border: 1px solid #e2e8f0; border-radius: 12px; }
-    .topic label { display: flex; gap: 10px; align-items: center; cursor: pointer; }
-    .question { padding: 16px 0; border-top: 1px solid #e2e8f0; }
-    .question:first-of-type { border-top: 0; }
-    .question p { margin-top: 0; font-weight: 600; }
-    .options { display: grid; gap: 8px; }
-    .options label { display: flex; gap: 9px; align-items: center; cursor: pointer; }
-    button { border: 0; border-radius: 10px; padding: 11px 17px; background: var(--accent); color: white; font: inherit; font-weight: 650; cursor: pointer; }
-    button:hover { background: #4338ca; }
-    #result { margin-left: 10px; font-weight: 600; }
-    .small { color: var(--muted); font-size: .95rem; }
-    footer { text-align: center; color: var(--muted); padding: 18px; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My First HTML Page</title>
 </head>
 <body>
-  <header>
-    <div class="wrap">
-      <h1>DSA Practice</h1>
-      <p>A simple practice space for BCA students — learn one concept at a time.</p>
-    </div>
-  </header>
+    <h1>Welcome to My Web Page</h1>
+    <p>Hello! My name is Ayushi.</p>
 
-  <main class="wrap">
-    <section class="panel">
-      <h2>My Learning Checklist</h2>
-      <p class="small">Tick a topic after you revise it. Your selections stay on this page while it is open.</p>
-      <div class="topics">
-        <div class="topic"><label><input type="checkbox"> Arrays</label></div>
-        <div class="topic"><label><input type="checkbox"> Strings</label></div>
-        <div class="topic"><label><input type="checkbox"> Searching</label></div>
-        <div class="topic"><label><input type="checkbox"> Sorting</label></div>
-        <div class="topic"><label><input type="checkbox"> Linked Lists</label></div>
-        <div class="topic"><label><input type="checkbox"> Stacks & Queues</label></div>
-      </div>
-    </section>
+    <h2>About Me</h2>
+    <p>I am a BCA student and I am learning HTML.</p>
 
-    <section class="panel">
-      <h2>Quick MCQ Practice</h2>
-      <form id="quiz">
-        <div class="question">
-          <p>1. Which data structure follows LIFO?</p>
-          <div class="options">
-            <label><input type="radio" name="q1" value="a"> Queue</label>
-            <label><input type="radio" name="q1" value="b"> Stack</label>
-            <label><input type="radio" name="q1" value="c"> Array</label>
-          </div>
-        </div>
-        <div class="question">
-          <p>2. What is the index of the first element in a typical C++ array?</p>
-          <div class="options">
-            <label><input type="radio" name="q2" value="a"> 1</label>
-            <label><input type="radio" name="q2" value="b"> -1</label>
-            <label><input type="radio" name="q2" value="c"> 0</label>
-          </div>
-        </div>
-        <div class="question">
-          <p>3. Which search method requires sorted data for its usual implementation?</p>
-          <div class="options">
-            <label><input type="radio" name="q3" value="a"> Linear search</label>
-            <label><input type="radio" name="q3" value="b"> Binary search</label>
-            <label><input type="radio" name="q3" value="c"> Both always require sorted data</label>
-          </div>
-        </div>
-        <button type="submit">Check Answers</button>
-        <span id="result" role="status" aria-live="polite"></span>
-      </form>
-    </section>
-  </main>
+    <h2>My Hobbies</h2>
+    <ul>
+        <li>Learning coding</li>
+        <li>Reading</li>
+        <li>Listening to music</li>
+    </ul>
 
-  <footer>Keep practising — consistency matters more than speed.</footer>
-  <script>
-    const quiz = document.getElementById("quiz");
-    const result = document.getElementById("result");
-    quiz.addEventListener("submit", function (event) {
-      event.preventDefault();
-      const answers = { q1: "b", q2: "c", q3: "b" };
-      let score = 0;
-      let answered = 0;
-      for (const [question, correctAnswer] of Object.entries(answers)) {
-        const selected = quiz.querySelector('input[name="' + question + '"]:checked');
-        if (selected) {
-          answered++;
-          if (selected.value === correctAnswer) score++;
-        }
-      }
-      if (answered < Object.keys(answers).length) {
-        result.textContent = "Please answer all 3 questions first.";
-      } else {
-        result.textContent = "Your score: " + score + "/3";
-      }
-    });
-  </script>
+    <p>Thank you for visiting my page!</p>
 </body>
 </html>
